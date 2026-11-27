@@ -20,13 +20,13 @@ import java.util.Map;
     public JWTokenProvider(
             @Value("${jwt.secret}") String secret,
             @Value("${jwt.expiration}") long expiration) {
+
         this.secretKey = Keys.hmacShaKeyFor(
                 Decoders.BASE64.decode(secret)
         );
 
         this.expiration = expiration;
     }
-
 
     @Override public String generateTokenFrom(Account account) {
         Instant now = Instant.now();

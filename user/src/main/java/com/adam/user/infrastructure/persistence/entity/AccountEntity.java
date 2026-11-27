@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 
 import java.util.UUID;
 
-@AllArgsConstructor @Getter @NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor(access = AccessLevel.PROTECTED) @AllArgsConstructor @Getter
 @Table(name = "account")
 @Entity public class AccountEntity {
 

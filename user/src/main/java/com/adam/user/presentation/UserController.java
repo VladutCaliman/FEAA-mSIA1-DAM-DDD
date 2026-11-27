@@ -13,6 +13,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
@@ -29,6 +30,9 @@ public class UserController {
     @Autowired private RegisterUserUseCase registerUser;
     @Autowired private LoginUserUseCase loginUser;
 
+    @Value("${TKN_EXP}") private Long tokenExpirationMs;
+
+    //region API Methods
     @PostMapping("/auth/register") public ResponseEntity<Void> register(
             @NotNull @Valid @RequestBody RegisterInfoDTO frontendAccountRegistrationInfo,
             HttpServletResponse response) {
@@ -64,22 +68,7 @@ public class UserController {
                 .status(HttpStatus.OK)
                 .body(null);
     }
-
-    @PutMapping("/me/change_email") public ResponseEntity<Void> changeEmail(
-            HttpServletRequest request) {
-
-        for(Cookie cookie: request.getCookies()) {
-            if(cookie.getName().equals("access-token")) {
-                //TODO: later
-                break;
-            }
-        }
-
-        return ResponseEntity
-                .status(HttpStatus.ACCEPTED)
-                .body(null);
-    }
-
+    //endregion
 
     //region Non-API Methods
     private String createCookie(String jwtoken) {
@@ -90,7 +79,7 @@ public class UserController {
                 .secure(true)
                 .sameSite("Lax")
                 .path("/")
-                .maxAge(Duration.ofHours(1))
+                .maxAge(Duration.ofMillis(tokenExpirationMs))
                 .build();
 
         return cookie.toString();

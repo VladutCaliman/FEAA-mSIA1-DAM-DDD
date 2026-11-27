@@ -1,6 +1,5 @@
 package com.adam.user.infrastructure.persistence.entity;
 
-import com.adam.user.domain.Profile;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -9,7 +8,7 @@ import lombok.*;
 
 import java.util.UUID;
 
-@AllArgsConstructor @Getter @Setter @NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor(access = AccessLevel.PROTECTED) @AllArgsConstructor @Getter @Setter
 @Table(name = "profile")
 @Entity public class ProfileEntity {
 

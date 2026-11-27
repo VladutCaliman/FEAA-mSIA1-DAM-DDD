@@ -1,6 +1,10 @@
 spring:
   application:
     name: user
+  security:
+    user:
+      name: ${SECURITY_USERNAME}
+      password: ${SECURITY_PASSWORD}
   jackson:
     deserialization:
       fail-on-unknown-properties: true
@@ -17,7 +21,15 @@ spring:
       ddl-auto: create-drop
     show-sql: true
 server:
-  port: 14331
+  port: 14333
 jwt:
   secret: ${JWT_SECRET}
-  expiration: ${JWT_EXPIRATION}
+  expiration: ${TKN_EXP}
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:14332/eureka/
