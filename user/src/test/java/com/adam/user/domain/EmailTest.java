@@ -4,7 +4,8 @@ package com.adam.user.domain;
 import com.adam.user.domain.valueobject.Email;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class EmailTest {
 

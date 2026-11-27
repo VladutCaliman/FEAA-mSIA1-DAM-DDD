@@ -1,6 +1,5 @@
 package com.adam.user.infrastructure.persistence.entity;
 
-import com.adam.user.domain.Profile;
 import com.adam.user.domain.enums.AccountRole;
 import com.adam.user.domain.enums.AccountStatus;
 import jakarta.persistence.*;

@@ -1,7 +1,6 @@
 package com.adam.user.application.usecase;
 
 import com.adam.user.application.command.LoginUserCommand;
-import com.adam.user.application.mapper.DomainMapper;
 import com.adam.user.domain.Account;
 import com.adam.user.domain.repository.UserRepository;
 import com.adam.user.shared.exception.InvalidCredentialsException;
