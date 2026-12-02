@@ -1,11 +1,13 @@
 package com.adam.user.presentation;
 
 import com.adam.user.application.usecase.ChangeEmailUseCase;
+import com.adam.user.application.usecase.ChangePasswordUseCase;
 import com.adam.user.application.usecase.LoginUserUseCase;
 import com.adam.user.application.usecase.RegisterUserUseCase;
 import com.adam.user.domain.Account;
 import com.adam.user.domain.TokenProvider;
 import com.adam.user.presentation.dto.request.ChangeEmailDTO;
+import com.adam.user.presentation.dto.request.ChangePasswordDTO;
 import com.adam.user.presentation.dto.request.LoginInfoDTO;
 import com.adam.user.presentation.dto.request.RegisterInfoDTO;
 import com.adam.user.presentation.mapper.CommandMapper;
@@ -80,7 +82,26 @@ public class UserController {
                 extractClaimsFromCookie(request);
 
         changeEmail.execute(
-                mapper.toCommand(frontendChangeInfo,
+                mapper.toCommand(
+                        frontendChangeInfo,
+                        claims.get("username").toString())
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.ACCEPTED)
+                .body(null);
+    }
+
+    @Autowired private ChangePasswordUseCase changePassword;
+    @PatchMapping("/me/password") public ResponseEntity<Void> changePassword(HttpServletRequest request,
+            @NotNull @Valid @RequestBody ChangePasswordDTO frontendChangeInfo) {
+
+        Map<String, Object> claims =
+                extractClaimsFromCookie(request);
+
+        changePassword.execute(
+                mapper.toCommand(
+                        frontendChangeInfo,
                         claims.get("username").toString())
         );
 
