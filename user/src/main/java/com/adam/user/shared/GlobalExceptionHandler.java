@@ -1,6 +1,7 @@
 package com.adam.user.shared;
 
 import com.adam.user.shared.exception.InvalidCredentialsException;
+import com.adam.user.shared.exception.NotLoggedInException;
 import com.adam.user.shared.exception.UnableToChangeException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.ResponseEntity;
@@ -68,6 +69,18 @@ import java.util.Map;
                 .badRequest()
                 .body(Map.of(
                         "error", "INVALID_REQUEST_BODY",
+                        "message", ex.getMessage()
+                ));
+    }
+
+    @ExceptionHandler(NotLoggedInException.class)
+    public ResponseEntity<Map<String, String>> handleNotIdentity(
+            NotLoggedInException ex) {
+
+        return ResponseEntity
+                .badRequest()
+                .body(Map.of(
+                        "error", "NO_IDENTITY",
                         "message", ex.getMessage()
                 ));
     }

@@ -6,6 +6,7 @@ import com.adam.user.infrastructure.persistence.entity.AccountEntity;
 import com.adam.user.infrastructure.persistence.mapper.EntityMapper;
 import com.adam.user.infrastructure.persistence.repository.JpaUserRepository;
 import com.adam.user.shared.exception.InvalidCredentialsException;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
@@ -27,5 +28,12 @@ import org.springframework.stereotype.Repository;
                         .orElseThrow(() -> new InvalidCredentialsException("No account found."));
 
         return mapper.toDomain(retrievedAccount);
+    }
+
+    @Transactional @Override public void update(Account account) {
+        AccountEntity updatedEntity =
+                mapper.toEntity(account);
+
+        repository.save(updatedEntity);
     }
 }

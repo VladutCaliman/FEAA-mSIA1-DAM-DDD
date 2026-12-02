@@ -20,7 +20,8 @@ public class Account {
     private AccountRole role;
     private Profile profile;
 
-    public Account(String username,
+    public Account(UUID id,
+                   String username,
                    String email,
                    String password,
                    Profile profileInfo) {
@@ -34,7 +35,7 @@ public class Account {
             throw new IllegalArgumentException("Password cannot be null or blank");
 
 
-        this.id = UUID.randomUUID();
+        this.id = id != null ? id : UUID.randomUUID();
 
         this.username = username.toLowerCase(Locale.ROOT);
         this.email = new Email(email);

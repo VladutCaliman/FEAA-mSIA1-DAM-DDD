@@ -5,4 +5,5 @@ import com.adam.user.domain.Account;
 public interface UserRepository {
     public Account save(Account account);
     public Account findByUsername(String username);
+    public void update(Account account);
 }

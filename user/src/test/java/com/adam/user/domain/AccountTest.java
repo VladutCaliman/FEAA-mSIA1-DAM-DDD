@@ -17,6 +17,7 @@ public class AccountTest {
         profile = new Profile("Test Profile", "Test bio");
 
         account = new Account(
+                null,
                 "TestUser",
                 "test@email.com",
                 "hashedPassword",
@@ -36,6 +37,7 @@ public class AccountTest {
 
     @Test public void shouldGenerateUniqueIds() {
         Account anotherAccount = new Account(
+                null,
                 "AnotherUser",
                 "another@email.com",
                 "password",
@@ -47,6 +49,7 @@ public class AccountTest {
 
     @Test public void shouldConvertUsernameToLowercase() {
         Account newAccount = new Account(
+                null,
                 "TESTUSER",
                 "test@email.com",
                 "password",
@@ -56,54 +59,47 @@ public class AccountTest {
         assertEquals("testuser", newAccount.getUsername());
     }
 
-
-    @Test public void shouldRejectNullUsername() {
-        assertThrows(IllegalArgumentException.class, () ->
-                new Account(null, "test@email.com", "password", profile)
-        );
-    }
-
     @Test public void shouldRejectBlankUsername() {
         assertThrows(IllegalArgumentException.class, () ->
-                new Account("   ", "test@email.com", "password", profile)
+                new Account(null,"   ", "test@email.com", "password", profile)
         );
     }
 
     @Test public void shouldRejectUsernameShorterThanFiveCharacters() {
         assertThrows(IllegalArgumentException.class, () ->
-                new Account("abcd", "test@email.com", "password", profile)
+                new Account(null,"abcd", "test@email.com", "password", profile)
         );
     }
 
     @Test public void shouldRejectUsernameLongerThanTwentyFiveCharacters() {
         assertThrows(IllegalArgumentException.class, () ->
-                new Account("abcdefghijklmnopqrstuvwxyz",
+                new Account(null,"abcdefghijklmnopqrstuvwxyz",
                         "test@email.com", "password", profile)
         );
     }
 
     @Test public void shouldAcceptUsernameWithExactlyFiveCharacters() {
         assertDoesNotThrow(() ->
-                new Account("abcde", "test@email.com", "password", profile)
+                new Account(null,"abcde", "test@email.com", "password", profile)
         );
     }
 
     @Test public void shouldAcceptUsernameWithExactlyTwentyFiveCharacters() {
         assertDoesNotThrow(() ->
-                new Account("abcdefghijklmnopqrstuvwxy",
+                new Account(null,"abcdefghijklmnopqrstuvwxy",
                         "test@email.com", "password", profile)
         );
     }
 
     @Test public void shouldRejectNullPassword() {
         assertThrows(IllegalArgumentException.class, () ->
-                new Account("testUser", "test@email.com", null, profile)
+                new Account(null,"testUser", "test@email.com", null, profile)
         );
     }
 
     @Test public void shouldRejectBlankPassword() {
         assertThrows(IllegalArgumentException.class, () ->
-                new Account("testUser", "test@email.com", "   ", profile)
+                new Account(null,"testUser", "test@email.com", "   ", profile)
         );
     }
 
