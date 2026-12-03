@@ -1,4 +1,4 @@
-package com.adam.user.presentation.dto.request;
+package com.adam.user.presentation.dto.request.auth;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
