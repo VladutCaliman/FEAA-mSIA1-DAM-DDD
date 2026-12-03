@@ -7,6 +7,5 @@ import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface DomainMapper {
-    @Mapping(target = "id", ignore = true)
     public Account toDomain(RegisterUserCommand userInformation);
 }

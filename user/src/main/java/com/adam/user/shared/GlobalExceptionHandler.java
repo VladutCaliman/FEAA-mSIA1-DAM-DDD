@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
 
 import java.util.Map;
 
@@ -82,6 +83,18 @@ import java.util.Map;
                 .body(Map.of(
                         "error", "NO_IDENTITY",
                         "message", ex.getMessage()
+                ));
+    }
+
+    @ExceptionHandler(HandlerMethodValidationException.class)
+    public ResponseEntity<Map<String, String>> handleInvalidFormat(
+            HandlerMethodValidationException ex) {
+
+        return ResponseEntity
+                .badRequest()
+                .body(Map.of(
+                        "error", "INVALID_FORMAT",
+                        "message", "The request body does not follow the required format."
                 ));
     }
 }
