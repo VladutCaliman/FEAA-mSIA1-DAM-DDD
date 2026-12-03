@@ -3,16 +3,19 @@ package com.adam.user.presentation;
 import com.adam.user.application.usecase.*;
 import com.adam.user.domain.Account;
 import com.adam.user.domain.TokenProvider;
-import com.adam.user.domain.enums.AccountRole;
-import com.adam.user.presentation.dto.request.*;
+import com.adam.user.domain.enums.FieldType;
+import com.adam.user.presentation.dto.request.auth.LoginInfoDTO;
+import com.adam.user.presentation.dto.request.auth.RegisterInfoDTO;
+import com.adam.user.presentation.dto.request.update.ChangeBioDTO;
+import com.adam.user.presentation.dto.request.update.ChangeEmailDTO;
+import com.adam.user.presentation.dto.request.update.ChangeNameDTO;
+import com.adam.user.presentation.dto.request.update.ChangePasswordDTO;
 import com.adam.user.presentation.mapper.CommandMapper;
 import com.adam.user.shared.exception.NotLoggedInException;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
-import jakarta.ws.rs.PATCH;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
@@ -21,9 +24,10 @@ import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import javax.naming.NoPermissionException;
 import java.time.Duration;
 import java.util.Map;
+import java.util.function.BiFunction;
+import java.util.function.Consumer;
 
 @RestController @RequestMapping("/user")
 public class UserController {
@@ -81,6 +85,68 @@ public class UserController {
     }
     //endregion
 
+    //region ACCOUNT & PROFILE Endpoints
+    @PatchMapping("/account/email") public ResponseEntity<Void> changeEmail(HttpServletRequest request,
+            @NotNull @Valid @RequestBody ChangeEmailDTO frontendChangeInfo) {
+
+        return handleChangeField(
+                request,
+                frontendChangeInfo,
+                changeField::execute,
+                (dto, username) -> mapper.toCommand(
+                        dto,
+                        username,
+                        FieldType.EMAIL
+                )
+        );
+    }
+
+    @PatchMapping("/account/password") public ResponseEntity<Void> changePassword(HttpServletRequest request,
+            @NotNull @Valid @RequestBody ChangePasswordDTO frontendChangeInfo) {
+
+        return handleChangeField(
+                request,
+                frontendChangeInfo,
+                changeField::execute,
+                (dto, username) -> mapper.toCommand(
+                        dto,
+                        username,
+                        FieldType.PASSWORD
+                )
+        );
+    }
+
+    @PatchMapping("/profile/name") public ResponseEntity<Void> changeProfileName(HttpServletRequest request,
+            @NotNull @Valid @RequestBody ChangeNameDTO frontendChangeInfo) {
+
+        return handleChangeField(
+                request,
+                frontendChangeInfo,
+                changeField::execute,
+                (dto, username) -> mapper.toCommand(
+                        dto,
+                        username,
+                        FieldType.NAME
+                )
+        );
+    }
+
+    @PatchMapping("/profile/bio") public ResponseEntity<Void> changeProfileName(HttpServletRequest request,
+            @NotNull @Valid @RequestBody ChangeBioDTO frontendChangeInfo) {
+
+        return handleChangeField(
+                request,
+                frontendChangeInfo,
+                changeField::execute,
+                (dto, username) -> mapper.toCommand(
+                        dto,
+                        username,
+                        FieldType.BIO
+                )
+        );
+    }
+    //endregion
+
     //endregion
 
     //region Non-API Methods
@@ -107,6 +173,28 @@ public class UserController {
             }
         }
         throw new NotLoggedInException("Please log in to use this endpoint.");
+    }
+    //endregion
+
+    //region Templated Helpers
+    @Autowired private ChangeFieldUseCase changeField;
+    private<_DTO, _COMMAND> ResponseEntity<Void> handleChangeField(HttpServletRequest request,
+            _DTO frontendChangeInfo,
+            Consumer<_COMMAND> useCase,
+            BiFunction<_DTO, String, _COMMAND> mapper) {
+
+        Map<String, Object> claims =
+                extractClaimsFromCookie(request);
+
+        useCase.accept(
+                mapper.apply(
+                        frontendChangeInfo,
+                        claims.get("username").toString())
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.ACCEPTED)
+                .body(null);
     }
     //endregion
 }

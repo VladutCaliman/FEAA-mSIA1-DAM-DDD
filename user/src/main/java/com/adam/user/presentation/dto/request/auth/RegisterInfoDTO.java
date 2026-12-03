@@ -1,4 +1,4 @@
-package com.adam.user.presentation.dto.request;
+package com.adam.user.presentation.dto.request.auth;
 
 import com.adam.user.presentation.dto.ProfileInfoDTO;
 import jakarta.validation.Valid;
