@@ -1,18 +1,13 @@
 package com.adam.user.application.usecase;
 
 import com.adam.user.application.command.ChangeFieldCommand;
+import com.adam.user.application.usecase.base.DefaultUseCase;
 import com.adam.user.domain.Account;
 import com.adam.user.domain.enums.FieldType;
-import com.adam.user.domain.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-@Service public class ChangeFieldUseCase {
-    @Autowired private UserRepository repository;
-    @Autowired private PasswordEncoder encoder;
-
-    public void execute(ChangeFieldCommand changeInformation) {
+@Service public class ChangeFieldUseCase extends DefaultUseCase<Void, ChangeFieldCommand> {
+    @Override public Void execute(ChangeFieldCommand changeInformation) {
         Account retrievedAccount =
                 repository.findByUsername(changeInformation.username());
 
@@ -24,5 +19,7 @@ import org.springframework.stereotype.Service;
         }
 
         repository.update(retrievedAccount);
+
+        return null;
     }
 }

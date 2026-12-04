@@ -1,6 +1,8 @@
 package com.adam.user.presentation.mapper;
 
-import com.adam.user.application.command.*;
+import com.adam.user.application.command.ChangeFieldCommand;
+import com.adam.user.application.command.LoginUserCommand;
+import com.adam.user.application.command.RegisterUserCommand;
 import com.adam.user.domain.enums.FieldType;
 import com.adam.user.presentation.dto.request.auth.LoginInfoDTO;
 import com.adam.user.presentation.dto.request.auth.RegisterInfoDTO;
@@ -8,8 +10,6 @@ import com.adam.user.presentation.dto.request.update.ChangeBioDTO;
 import com.adam.user.presentation.dto.request.update.ChangeEmailDTO;
 import com.adam.user.presentation.dto.request.update.ChangeNameDTO;
 import com.adam.user.presentation.dto.request.update.ChangePasswordDTO;
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")

@@ -1,6 +1,8 @@
 package com.adam.user.presentation;
 
-import com.adam.user.application.usecase.*;
+import com.adam.user.application.usecase.ChangeFieldUseCase;
+import com.adam.user.application.usecase.LoginUserUseCase;
+import com.adam.user.application.usecase.RegisterUserUseCase;
 import com.adam.user.domain.Account;
 import com.adam.user.domain.TokenProvider;
 import com.adam.user.domain.enums.FieldType;
@@ -151,7 +153,6 @@ public class UserController {
 
     //region Non-API Methods
     @Value("${TKN_EXP}") private Long tokenExpirationMs;
-
     private String createCookie(String jwtoken) {
 
         ResponseCookie cookie = ResponseCookie

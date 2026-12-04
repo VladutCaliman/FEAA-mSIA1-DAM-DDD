@@ -58,6 +58,7 @@ public class Account {
         this.setPassword(newPasswordHashed);
     }
 
+    //region TODO: Domain logic endpoint logic
     public void promote() {
         switch (role) {
             case STANDARD -> this.setRole(AccountRole.MODERATOR);
@@ -89,4 +90,5 @@ public class Account {
             case null, default -> throw new RuntimeException("Should be unreachable ON Account.reactivate()");
         }
     }
+    //endregion
 }

@@ -14,7 +14,7 @@ import org.springframework.stereotype.Repository;
     @Autowired private EntityMapper mapper;
     @Autowired private JpaUserRepository repository;
 
-    @Override public Account save(Account account) {
+    @Transactional @Override public Account save(Account account) {
         AccountEntity accEnty = mapper.toEntity(account);
 
         repository.save(accEnty);
@@ -22,7 +22,7 @@ import org.springframework.stereotype.Repository;
         return account;
     }
 
-    @Override public Account findByUsername(String username) {
+    @Transactional @Override public Account findByUsername(String username) {
         AccountEntity retrievedAccount =
                 repository.findByUsername(username)
                         .orElseThrow(() -> new InvalidCredentialsException("No account found."));
