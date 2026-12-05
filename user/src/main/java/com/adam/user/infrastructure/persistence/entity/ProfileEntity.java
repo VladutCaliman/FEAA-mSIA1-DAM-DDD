@@ -12,7 +12,7 @@ import java.util.UUID;
 @Table(name = "profile")
 @Entity public class ProfileEntity {
 
-    @Column(name = "accountId", nullable = false, unique = true)
+    @Column(name = "account_id", nullable = false, unique = true)
     @Id private UUID accountId;
 
     @Column(name = "name", nullable = false, unique = false)
