@@ -9,7 +9,6 @@ import com.adam.user.infrastructure.persistence.repository.JpaUserRepository;
 import com.adam.user.shared.exception.InvalidCredentialsException;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Repository;
 
 @Repository public class UserRepositoryAdapter implements UserRepository {
