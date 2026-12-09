@@ -1,6 +1,7 @@
 package com.adam.user.infrastructure.persistence.adapter;
 
 import com.adam.user.domain.Account;
+import com.adam.user.domain.enums.AccountStatus;
 import com.adam.user.domain.repository.UserRepository;
 import com.adam.user.infrastructure.persistence.entity.AccountEntity;
 import com.adam.user.infrastructure.persistence.mapper.EntityMapper;
@@ -8,6 +9,7 @@ import com.adam.user.infrastructure.persistence.repository.JpaUserRepository;
 import com.adam.user.shared.exception.InvalidCredentialsException;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Repository;
 
 @Repository public class UserRepositoryAdapter implements UserRepository {
@@ -24,16 +26,19 @@ import org.springframework.stereotype.Repository;
 
     @Transactional @Override public Account findByUsername(String username) {
         AccountEntity retrievedAccount =
-                repository.findByUsername(username)
+                repository.findByUsernameAndStatus(username, AccountStatus.ACTIVE)
                         .orElseThrow(() -> new InvalidCredentialsException("No account found."));
 
         return mapper.toDomain(retrievedAccount);
     }
 
     @Transactional @Override public void update(Account account) {
-        AccountEntity updatedEntity =
-                mapper.toEntity(account);
+        AccountEntity updatedEntity = mapper.toEntity(account);
 
         repository.save(updatedEntity);
+    }
+
+    @Transactional @Override public void follow(String username, String toFollow) {
+        repository.follow(username, toFollow);
     }
 }

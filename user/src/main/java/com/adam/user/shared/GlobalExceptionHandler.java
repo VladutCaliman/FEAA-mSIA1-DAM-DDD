@@ -33,8 +33,8 @@ import java.util.Map;
         return ResponseEntity
                 .badRequest()
                 .body(Map.of(
-                        "error", "CREDENTIALS_ALREADY_EXIST",
-                        "message", "There is already an account associated with the specifiec email address or username."
+                        "error", "CREDENTIALS_ERROR",
+                        "message", "Invalid request credentials on database operation."
                 ));
     }
 

@@ -5,5 +5,5 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public record ChangeEmailDTO(
-        @NotNull @NotBlank @Size(min = 5, max = 25) String field
+        @NotNull @NotBlank @Size(min = 5, max = 50) String field
 ) { }

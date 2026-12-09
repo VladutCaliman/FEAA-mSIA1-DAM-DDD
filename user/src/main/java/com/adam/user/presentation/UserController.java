@@ -1,6 +1,7 @@
 package com.adam.user.presentation;
 
 import com.adam.user.application.usecase.ChangeFieldUseCase;
+import com.adam.user.application.usecase.FollowUserUseCase;
 import com.adam.user.application.usecase.LoginUserUseCase;
 import com.adam.user.application.usecase.RegisterUserUseCase;
 import com.adam.user.domain.Account;
@@ -13,6 +14,7 @@ import com.adam.user.presentation.dto.request.update.ChangeEmailDTO;
 import com.adam.user.presentation.dto.request.update.ChangeNameDTO;
 import com.adam.user.presentation.dto.request.update.ChangePasswordDTO;
 import com.adam.user.presentation.mapper.CommandMapper;
+import com.adam.user.shared.exception.InvalidCredentialsException;
 import com.adam.user.shared.exception.NotLoggedInException;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
@@ -149,6 +151,30 @@ public class UserController {
     }
     //endregion
 
+    //region USE Endpoints
+    @Autowired private FollowUserUseCase followUser;
+    @PostMapping("follow/{toFollow}") public ResponseEntity<Void> follow(HttpServletRequest request,
+        @PathVariable String toFollow) {
+
+        Map<String, Object> claims =
+                extractClaimsFromCookie(request);
+
+        if(toFollow.equals(claims.get("username").toString()))
+            throw new InvalidCredentialsException("Cannot befriend yourself.");
+
+        followUser.execute(
+                mapper.toCommand(
+                        claims.get("username").toString(),
+                        toFollow
+                )
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(null);
+    }
+    //endregion
+
     //endregion
 
     //region Non-API Methods
@@ -168,11 +194,15 @@ public class UserController {
     }
 
     private Map<String, Object> extractClaimsFromCookie(HttpServletRequest request) {
-        for(Cookie cookie: request.getCookies()) {
-            if(cookie.getName().equals("access-token")) {
-                return tokenizer.extractClaimsFrom(cookie.getValue());
+        Cookie[] cookies = request.getCookies();
+
+        if (cookies != null) {
+            for (Cookie cookie : cookies) {
+                if ("access-token".equals(cookie.getName()))
+                    return tokenizer.extractClaimsFrom(cookie.getValue());
             }
         }
+
         throw new NotLoggedInException("Please log in to use this endpoint.");
     }
     //endregion

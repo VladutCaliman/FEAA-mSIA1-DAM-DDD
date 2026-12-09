@@ -17,8 +17,8 @@ public class Email {
         if (value == null || value.isBlank())
             throw new IllegalArgumentException("Email cannot be null or blank");
 
-        if (value.length() < 5 || value.length() > 25)
-            throw new IllegalArgumentException("Email must be between 5 and 25 characters");
+        if (value.length() < 5 || value.length() > 50)
+            throw new IllegalArgumentException("Email must be between 5 and 50 characters");
 
         if (!value.toLowerCase(Locale.ROOT).matches(RGX))
             throw new IllegalArgumentException("Invalid email");
