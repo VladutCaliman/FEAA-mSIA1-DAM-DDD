@@ -20,6 +20,11 @@ spring:
     hibernate:
       ddl-auto: validate
     show-sql: true
+  flyway:
+    enabled: true
+    locations: classpath:database/migration
+    placeholders:
+      DB_USERNAME: ${DB_USERNAME}
 server:
   port: 14333
 jwt:

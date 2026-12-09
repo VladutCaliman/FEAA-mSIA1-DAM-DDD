@@ -30,6 +30,8 @@ public class Account {
             throw new IllegalArgumentException("Username cannot be null or blank");
         if (username.length() < 5 || username.length() > 50)
             throw new IllegalArgumentException("Username must be between 5 and 50 characters");
+        if(username.contains(" "))
+            throw new IllegalArgumentException("Username mustn't contain spaces");
 
         if (password == null || password.isBlank())
             throw new IllegalArgumentException("Password cannot be null or blank");
