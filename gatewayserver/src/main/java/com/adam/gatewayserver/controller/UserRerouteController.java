@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration public class UserRerouteController {
-    @Bean public RouteLocator festivalRoutes(RouteLocatorBuilder builder) {
+    @Bean public RouteLocator userRoutes(RouteLocatorBuilder builder) {
         return builder.routes()
                 .route(p -> p
                         .path("/api/v1/user/**")

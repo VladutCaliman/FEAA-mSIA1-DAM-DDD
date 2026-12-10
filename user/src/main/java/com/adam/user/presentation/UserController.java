@@ -202,7 +202,6 @@ public class UserController {
                     return tokenizer.extractClaimsFrom(cookie.getValue());
             }
         }
-
         throw new NotLoggedInException("Please log in to use this endpoint.");
     }
     //endregion
