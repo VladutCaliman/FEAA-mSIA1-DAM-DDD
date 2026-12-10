@@ -1,25 +1,21 @@
-package com.adam.user.infrastructure.token;
+package com.adam.common.security;
 
-import com.adam.user.domain.Account;
-import com.adam.user.domain.TokenProvider;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
 import java.time.Instant;
 import java.util.Date;
 import java.util.Map;
 
-@Service public class JWTokenProvider implements TokenProvider {
+public class JWTokenProvider implements TokenProvider {
     private final SecretKey secretKey;
     private final long expiration;
 
     public JWTokenProvider(
-            @Value("${jwt.secret}") String secret,
-            @Value("${jwt.expiration}") long expiration) {
+            String secret,
+            long expiration) {
 
         this.secretKey = Keys.hmacShaKeyFor(
                 Decoders.BASE64.decode(secret)
@@ -28,13 +24,13 @@ import java.util.Map;
         this.expiration = expiration;
     }
 
-    @Override public String generateTokenFrom(Account account) {
+    @Override public String generateTokenFrom(TokenData tokenData) {
         Instant now = Instant.now();
 
         return Jwts.builder()
-                .subject(account.getId().toString())
-                .claim("username", account.getUsername())
-                .claim("role", account.getRole().name())
+                .subject(tokenData.id())
+                .claim("username", tokenData.username())
+                .claim("role", tokenData.role())
 
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(now.plusMillis(expiration)))

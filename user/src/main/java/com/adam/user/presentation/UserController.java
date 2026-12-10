@@ -1,11 +1,11 @@
 package com.adam.user.presentation;
 
+import com.adam.common.security.TokenProvider;
 import com.adam.user.application.usecase.ChangeFieldUseCase;
 import com.adam.user.application.usecase.FollowUserUseCase;
 import com.adam.user.application.usecase.LoginUserUseCase;
 import com.adam.user.application.usecase.RegisterUserUseCase;
 import com.adam.user.domain.Account;
-import com.adam.user.domain.TokenProvider;
 import com.adam.user.domain.enums.FieldType;
 import com.adam.user.presentation.dto.request.auth.LoginInfoDTO;
 import com.adam.user.presentation.dto.request.auth.RegisterInfoDTO;
@@ -14,6 +14,7 @@ import com.adam.user.presentation.dto.request.update.ChangeEmailDTO;
 import com.adam.user.presentation.dto.request.update.ChangeNameDTO;
 import com.adam.user.presentation.dto.request.update.ChangePasswordDTO;
 import com.adam.user.presentation.mapper.CommandMapper;
+import com.adam.user.presentation.mapper.TokenMapper;
 import com.adam.user.shared.exception.InvalidCredentialsException;
 import com.adam.user.shared.exception.NotLoggedInException;
 import jakarta.servlet.http.Cookie;
@@ -36,6 +37,8 @@ import java.util.function.Consumer;
 @RestController @RequestMapping("/user")
 public class UserController {
     @Autowired private CommandMapper mapper;
+
+    @Autowired private TokenMapper tokenMapper;
     @Autowired private TokenProvider tokenizer;
 
     //region API Methods
@@ -52,7 +55,8 @@ public class UserController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .header(HttpHeaders.SET_COOKIE,
-                        createCookie(tokenizer.generateTokenFrom(regiseredAccount)))
+                        createCookie(tokenizer.generateTokenFrom(
+                                tokenMapper.toData(regiseredAccount))))
                 .body(null);
     }
 
@@ -67,7 +71,8 @@ public class UserController {
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .header(HttpHeaders.SET_COOKIE,
-                        createCookie(tokenizer.generateTokenFrom(retrievedAccount)))
+                        createCookie(tokenizer.generateTokenFrom(
+                                tokenMapper.toData(retrievedAccount))))
                 .body(null);
     }
 
