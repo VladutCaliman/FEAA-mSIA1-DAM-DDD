@@ -1,6 +1,6 @@
 package com.adam.user.application.command;
 
-public record FollowUserCommand(
+public record ChangeFollowCommand(
     String username,
-    String toFollow
+    String otherUsername
 ) { }

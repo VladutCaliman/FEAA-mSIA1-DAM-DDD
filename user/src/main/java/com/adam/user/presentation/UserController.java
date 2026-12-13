@@ -2,10 +2,7 @@ package com.adam.user.presentation;
 
 import com.adam.common.context.AdamContext;
 import com.adam.common.token.TokenData;
-import com.adam.user.application.usecase.ChangeFieldUseCase;
-import com.adam.user.application.usecase.FollowUserUseCase;
-import com.adam.user.application.usecase.LoginUserUseCase;
-import com.adam.user.application.usecase.RegisterUserUseCase;
+import com.adam.user.application.usecase.*;
 import com.adam.user.domain.Account;
 import com.adam.user.domain.enums.FieldType;
 import com.adam.user.presentation.dto.request.auth.LoginInfoDTO;
@@ -141,18 +138,39 @@ public class UserController {
 
     //region FUNCTIONALITY Endpoints
     @Autowired private FollowUserUseCase followUser;
-    @PostMapping("follow/{toFollow}") public ResponseEntity<Void> follow(HttpServletRequest request,
-            @PathVariable String toFollow) {
+    @PostMapping("follow/{otherUsername}") public ResponseEntity<Void> follow(HttpServletRequest request,
+            @PathVariable String otherUsername) {
 
         TokenData authData = context.expendToTokenData(request);
 
-        if(toFollow.equals(authData.username()))
-            throw new InvalidCredentialsException("Cannot befriend yourself.");
+        if(otherUsername.equals(authData.username()))
+            throw new InvalidCredentialsException("Cannot follow yourself.");
 
         followUser.execute(
                 mapper.toCommand(
                         authData.username(),
-                        toFollow
+                        otherUsername
+                )
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(null);
+    }
+
+    @Autowired private UnfollowUserUseCase unfollowUser;
+    @PostMapping("unfollow/{otherUsername}") public ResponseEntity<Void> unfollow(HttpServletRequest request,
+            @PathVariable String otherUsername) {
+
+        TokenData authData = context.expendToTokenData(request);
+
+        if(otherUsername.equals(authData.username()))
+            throw new InvalidCredentialsException("Cannot unfollow yourself.");
+
+        unfollowUser.execute(
+                mapper.toCommand(
+                        authData.username(),
+                        otherUsername
                 )
         );
 

@@ -1,7 +1,7 @@
 package com.adam.user.presentation.mapper;
 
 import com.adam.user.application.command.ChangeFieldCommand;
-import com.adam.user.application.command.FollowUserCommand;
+import com.adam.user.application.command.ChangeFollowCommand;
 import com.adam.user.application.command.LoginUserCommand;
 import com.adam.user.application.command.RegisterUserCommand;
 import com.adam.user.domain.enums.FieldType;
@@ -23,5 +23,5 @@ public interface CommandMapper extends TokenMapper {
     public ChangeFieldCommand toCommand(ChangeNameDTO frontendPayload, String username, FieldType changeField);
     public ChangeFieldCommand toCommand(ChangeBioDTO frontendPayload, String username, FieldType changeField);
 
-    public FollowUserCommand toCommand(String username, String toFollow);
+    public ChangeFollowCommand toCommand(String username, String otherUsername);
 }

@@ -37,7 +37,11 @@ import org.springframework.stereotype.Repository;
         repository.save(updatedEntity);
     }
 
-    @Transactional @Override public void follow(String username, String toFollow) {
-        repository.follow(username, toFollow);
+    @Transactional @Override public void follow(String username, String otherUsername) {
+        repository.follow(username, otherUsername);
+    }
+
+    @Transactional @Override public void unfollow(String username, String otherUsername) {
+        repository.unfollow(username, otherUsername);
     }
 }

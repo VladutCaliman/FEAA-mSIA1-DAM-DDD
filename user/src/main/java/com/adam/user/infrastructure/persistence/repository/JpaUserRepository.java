@@ -12,5 +12,8 @@ public interface JpaUserRepository extends JpaRepository<AccountEntity, UUID> {
     public Optional<AccountEntity> findByUsernameAndStatus(String username, AccountStatus status);
 
     @Procedure(procedureName = "sp_follow")
-    public void follow(String username, String toFollow);
+    public void follow(String username, String otherUsername);
+
+    @Procedure(procedureName = "sp_unfollow")
+    public void unfollow(String username, String otherUsername);
 }
