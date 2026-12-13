@@ -1,11 +1,12 @@
 package com.adam.user.presentation;
 
+import com.adam.common.context.AdamContext;
+import com.adam.common.token.TokenData;
 import com.adam.user.application.usecase.ChangeFieldUseCase;
 import com.adam.user.application.usecase.FollowUserUseCase;
 import com.adam.user.application.usecase.LoginUserUseCase;
 import com.adam.user.application.usecase.RegisterUserUseCase;
 import com.adam.user.domain.Account;
-import com.adam.user.domain.TokenProvider;
 import com.adam.user.domain.enums.FieldType;
 import com.adam.user.presentation.dto.request.auth.LoginInfoDTO;
 import com.adam.user.presentation.dto.request.auth.RegisterInfoDTO;
@@ -14,31 +15,23 @@ import com.adam.user.presentation.dto.request.update.ChangeEmailDTO;
 import com.adam.user.presentation.dto.request.update.ChangeNameDTO;
 import com.adam.user.presentation.dto.request.update.ChangePasswordDTO;
 import com.adam.user.presentation.mapper.CommandMapper;
-import com.adam.user.shared.exception.InvalidCredentialsException;
-import com.adam.user.shared.exception.NotLoggedInException;
-import jakarta.servlet.http.Cookie;
+import com.adam.common.cookie.exception.InvalidCredentialsException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.Duration;
-import java.util.Map;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 
 @RestController @RequestMapping("/user")
 public class UserController {
     @Autowired private CommandMapper mapper;
-    @Autowired private TokenProvider tokenizer;
-
-    //region API Methods
+    @Autowired private AdamContext context;
 
     //region AUTH Endpoints
     @Autowired private RegisterUserUseCase registerUser;
@@ -52,7 +45,9 @@ public class UserController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .header(HttpHeaders.SET_COOKIE,
-                        createCookie(tokenizer.generateTokenFrom(regiseredAccount)))
+                        context.compactToCookieString(
+                                mapper.toTokenData(regiseredAccount)
+                        ))
                 .body(null);
     }
 
@@ -67,24 +62,17 @@ public class UserController {
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .header(HttpHeaders.SET_COOKIE,
-                        createCookie(tokenizer.generateTokenFrom(retrievedAccount)))
+                        context.compactToCookieString(
+                                mapper.toTokenData(retrievedAccount)
+                        ))
                 .body(null);
     }
 
     @PostMapping("/auth/logout") public ResponseEntity<Void> logout() {
-
-        ResponseCookie cookie = ResponseCookie.from("access-token", "")
-                .httpOnly(true)
-                .secure(true)
-                .path("/")
-                .maxAge(0)
-                .sameSite("Lax")
-                .build();
-
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .header(HttpHeaders.SET_COOKIE,
-                        cookie.toString())
+                        context.nullCookieString())
                 .body(null);
     }
     //endregion
@@ -151,20 +139,19 @@ public class UserController {
     }
     //endregion
 
-    //region USE Endpoints
+    //region FUNCTIONALITY Endpoints
     @Autowired private FollowUserUseCase followUser;
     @PostMapping("follow/{toFollow}") public ResponseEntity<Void> follow(HttpServletRequest request,
-        @PathVariable String toFollow) {
+            @PathVariable String toFollow) {
 
-        Map<String, Object> claims =
-                extractClaimsFromCookie(request);
+        TokenData authData = context.expendToTokenData(request);
 
-        if(toFollow.equals(claims.get("username").toString()))
+        if(toFollow.equals(authData.username()))
             throw new InvalidCredentialsException("Cannot befriend yourself.");
 
         followUser.execute(
                 mapper.toCommand(
-                        claims.get("username").toString(),
+                        authData.username(),
                         toFollow
                 )
         );
@@ -175,51 +162,20 @@ public class UserController {
     }
     //endregion
 
-    //endregion
-
-    //region Non-API Methods
-    @Value("${TKN_EXP}") private Long tokenExpirationMs;
-    private String createCookie(String jwtoken) {
-
-        ResponseCookie cookie = ResponseCookie
-                .from("access-token", jwtoken)
-                .httpOnly(true)
-                .secure(true)
-                .sameSite("Lax")
-                .path("/")
-                .maxAge(Duration.ofMillis(tokenExpirationMs))
-                .build();
-
-        return cookie.toString();
-    }
-
-    private Map<String, Object> extractClaimsFromCookie(HttpServletRequest request) {
-        Cookie[] cookies = request.getCookies();
-
-        if (cookies != null) {
-            for (Cookie cookie : cookies) {
-                if ("access-token".equals(cookie.getName()))
-                    return tokenizer.extractClaimsFrom(cookie.getValue());
-            }
-        }
-        throw new NotLoggedInException("Please log in to use this endpoint.");
-    }
-    //endregion
-
     //region Templated Helpers
     @Autowired private ChangeFieldUseCase changeField;
-    private<_DTO, _COMMAND> ResponseEntity<Void> handleChangeField(HttpServletRequest request,
+    private<_DTO, _COMMAND> ResponseEntity<Void> handleChangeField(
+            HttpServletRequest request,
             _DTO frontendChangeInfo,
             Consumer<_COMMAND> useCase,
             BiFunction<_DTO, String, _COMMAND> mapper) {
 
-        Map<String, Object> claims =
-                extractClaimsFromCookie(request);
+        TokenData authData = context.expendToTokenData(request);
 
         useCase.accept(
                 mapper.apply(
                         frontendChangeInfo,
-                        claims.get("username").toString())
+                        authData.username())
         );
 
         return ResponseEntity

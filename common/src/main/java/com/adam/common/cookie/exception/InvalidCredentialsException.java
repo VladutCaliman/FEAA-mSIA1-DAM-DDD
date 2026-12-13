@@ -1,4 +1,4 @@
-package com.adam.user.shared.exception;
+package com.adam.common.cookie.exception;
 
 public class InvalidCredentialsException extends RuntimeException {
     public InvalidCredentialsException(String message) {
