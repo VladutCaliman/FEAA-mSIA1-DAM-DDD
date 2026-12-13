@@ -14,7 +14,7 @@ import com.adam.user.presentation.dto.request.update.ChangePasswordDTO;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
-public interface CommandMapper {
+public interface CommandMapper extends TokenMapper {
     public RegisterUserCommand toCommand(RegisterInfoDTO frontendPayload);
     public LoginUserCommand toCommand(LoginInfoDTO frontendPayload);
 

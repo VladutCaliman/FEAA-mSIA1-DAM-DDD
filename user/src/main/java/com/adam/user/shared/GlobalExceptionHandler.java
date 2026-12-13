@@ -1,6 +1,6 @@
 package com.adam.user.shared;
 
-import com.adam.user.shared.exception.InvalidCredentialsException;
+import com.adam.common.cookie.exception.InvalidCredentialsException;
 import com.adam.user.shared.exception.NotLoggedInException;
 import com.adam.user.shared.exception.UnableToChangeException;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -34,7 +34,7 @@ import java.util.Map;
                 .badRequest()
                 .body(Map.of(
                         "error", "CREDENTIALS_ERROR",
-                        "message", "Invalid request credentials on database operation."
+                        "message", ex.getMessage()
                 ));
     }
 
