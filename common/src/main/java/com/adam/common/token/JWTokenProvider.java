@@ -24,7 +24,7 @@ public final class JWTokenProvider implements TokenProvider {
         this.expiration = expiration;
     }
 
-    @Override public String generateTokenFrom(TokenData data) {
+    @Override public final String generateTokenFrom(TokenData data) {
         Instant now = Instant.now();
 
         return Jwts.builder()
@@ -38,7 +38,7 @@ public final class JWTokenProvider implements TokenProvider {
                 .compact();
     }
 
-    @Override public Map<String, Object> extractDataFrom(String token) {
+    @Override public final Map<String, Object> extractDataFrom(String token) {
         return Jwts.parser()
                 .verifyWith(secretKey)
                 .build()

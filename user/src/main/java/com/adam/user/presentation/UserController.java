@@ -26,13 +26,13 @@ import java.util.function.BiFunction;
 import java.util.function.Consumer;
 
 @RestController @RequestMapping("/user")
-public class UserController {
+public final class UserController {
     @Autowired private AdamContext context;
     @Autowired private CommandMapper mapper;
 
     //region AUTH Endpoints
     @Autowired private RegisterUserUseCase registerUser;
-    @PostMapping("/auth/register") public ResponseEntity<Void> register(
+    @PostMapping("/auth/register") public final ResponseEntity<Void> register(
             @NotNull @Valid @RequestBody RegisterInfoDTO frontendAccountRegistrationInfo) {
 
         Account regiseredAccount = registerUser.execute(
@@ -49,7 +49,7 @@ public class UserController {
     }
 
     @Autowired private LoginUserUseCase loginUser;
-    @PostMapping("/auth/login") public ResponseEntity<Void> login(
+    @PostMapping("/auth/login") public final ResponseEntity<Void> login(
             @NotNull @Valid @RequestBody LoginInfoDTO frontendAccountLoginInfo) {
 
         Account retrievedAccount = loginUser.execute(
@@ -65,7 +65,7 @@ public class UserController {
                 .body(null);
     }
 
-    @PostMapping("/auth/logout") public ResponseEntity<Void> logout() {
+    @PostMapping("/auth/logout") public final ResponseEntity<Void> logout() {
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .header(HttpHeaders.SET_COOKIE,
@@ -75,7 +75,7 @@ public class UserController {
     //endregion
 
     //region ACCOUNT & PROFILE Endpoints
-    @PatchMapping("/account/email") public ResponseEntity<Void> changeEmail(HttpServletRequest request,
+    @PatchMapping("/account/email") public final  ResponseEntity<Void> changeEmail(HttpServletRequest request,
             @NotNull @Valid @RequestBody ChangeEmailDTO frontendChangeInfo) {
 
         return handleChangeField(
@@ -90,7 +90,7 @@ public class UserController {
         );
     }
 
-    @PatchMapping("/account/password") public ResponseEntity<Void> changePassword(HttpServletRequest request,
+    @PatchMapping("/account/password") public final ResponseEntity<Void> changePassword(HttpServletRequest request,
             @NotNull @Valid @RequestBody ChangePasswordDTO frontendChangeInfo) {
 
         return handleChangeField(
@@ -105,7 +105,7 @@ public class UserController {
         );
     }
 
-    @PatchMapping("/profile/name") public ResponseEntity<Void> changeProfileName(HttpServletRequest request,
+    @PatchMapping("/profile/name") public final ResponseEntity<Void> changeProfileName(HttpServletRequest request,
             @NotNull @Valid @RequestBody ChangeNameDTO frontendChangeInfo) {
 
         return handleChangeField(
@@ -120,7 +120,7 @@ public class UserController {
         );
     }
 
-    @PatchMapping("/profile/bio") public ResponseEntity<Void> changeProfileName(HttpServletRequest request,
+    @PatchMapping("/profile/bio") public final ResponseEntity<Void> changeProfileName(HttpServletRequest request,
             @NotNull @Valid @RequestBody ChangeBioDTO frontendChangeInfo) {
 
         return handleChangeField(
@@ -138,7 +138,7 @@ public class UserController {
 
     //region FUNCTIONALITY Endpoints
     @Autowired private FollowUserUseCase followUser;
-    @PostMapping("follow/{otherUsername}") public ResponseEntity<Void> follow(HttpServletRequest request,
+    @PostMapping("follow/{otherUsername}") public final ResponseEntity<Void> follow(HttpServletRequest request,
             @PathVariable String otherUsername) {
 
         TokenData authData = context.expendToTokenData(request);
@@ -159,7 +159,7 @@ public class UserController {
     }
 
     @Autowired private UnfollowUserUseCase unfollowUser;
-    @PostMapping("unfollow/{otherUsername}") public ResponseEntity<Void> unfollow(HttpServletRequest request,
+    @PostMapping("unfollow/{otherUsername}") public final ResponseEntity<Void> unfollow(HttpServletRequest request,
             @PathVariable String otherUsername) {
 
         TokenData authData = context.expendToTokenData(request);

@@ -6,8 +6,8 @@ import com.adam.user.application.usecase.base.DefaultUseCase;
 import com.adam.user.domain.Account;
 import org.springframework.stereotype.Service;
 
-@Service public class LoginUserUseCase extends DefaultUseCase<Account, LoginUserCommand> {
-    @Override public Account execute(LoginUserCommand userInformation) {
+@Service public final class LoginUserUseCase extends DefaultUseCase<Account, LoginUserCommand> {
+    @Override public final Account execute(LoginUserCommand userInformation) {
         Account retrievedAccount =
                 repository.findByUsername(userInformation.username());
 

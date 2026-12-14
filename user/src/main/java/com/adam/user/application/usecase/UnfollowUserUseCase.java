@@ -4,8 +4,8 @@ import com.adam.user.application.command.ChangeFollowCommand;
 import com.adam.user.application.usecase.base.DefaultUseCase;
 import org.springframework.stereotype.Service;
 
-@Service public class UnfollowUserUseCase extends DefaultUseCase<Void, ChangeFollowCommand> {
-    @Override public Void execute(ChangeFollowCommand userInformation) {
+@Service public final class UnfollowUserUseCase extends DefaultUseCase<Void, ChangeFollowCommand> {
+    @Override public final Void execute(ChangeFollowCommand userInformation) {
         repository.unfollow(
                 userInformation.username(),
                 userInformation.otherUsername());

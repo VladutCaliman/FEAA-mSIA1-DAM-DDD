@@ -15,7 +15,19 @@ public final class CookieHandlerImpl implements CookieHandler {
         this.tokenExpirationMs = tokenExpirationMs;
     }
 
-    @Override public String createCookieString(String token) {
+    @Override public final String nullCookieString() {
+        return ResponseCookie.
+                from(cookieName, "")
+                .httpOnly(true)
+                .secure(true)
+                .path("/")
+                .maxAge(0)
+                .sameSite("Lax")
+                .build()
+                .toString();
+    }
+
+    @Override public final String createCookieString(String token) {
         return ResponseCookie
                 .from(cookieName, token)
                 .httpOnly(true)
@@ -27,7 +39,7 @@ public final class CookieHandlerImpl implements CookieHandler {
                 .toString();
     }
 
-    @Override public String extractCookieString(HttpServletRequest request) {
+    @Override public final String extractCookieString(HttpServletRequest request) {
         Cookie[] cookies = request.getCookies();
 
         if (cookies != null) {
@@ -36,17 +48,5 @@ public final class CookieHandlerImpl implements CookieHandler {
             }
         }
         throw new RuntimeException("Please log in to use this endpoint.");
-    }
-
-    @Override public String nullCookieString() {
-        return ResponseCookie.
-                from(cookieName, "")
-                .httpOnly(true)
-                .secure(true)
-                .path("/")
-                .maxAge(0)
-                .sameSite("Lax")
-                .build()
-                .toString();
     }
 }

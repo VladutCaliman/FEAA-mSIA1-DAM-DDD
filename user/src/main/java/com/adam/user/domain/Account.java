@@ -59,38 +59,4 @@ public class Account {
 
         this.setPassword(newPasswordHashed);
     }
-
-    //region TODO: Domain logic endpoint logic
-    public void promote() {
-        switch (role) {
-            case STANDARD -> this.setRole(AccountRole.MODERATOR);
-            case MODERATOR -> throw new UnableToChangeException("Cannot promote user.");
-            case null, default -> throw new RuntimeException("Should be unreachable ON Account.promote()");
-        }
-    }
-
-    public void demote() {
-        switch (role) {
-            case MODERATOR -> this.setRole(AccountRole.STANDARD);
-            case STANDARD -> throw new UnableToChangeException("Cannot demote user.");
-            case null, default -> throw new RuntimeException("Should be unreachable ON Account.demote()");
-        }
-    }
-
-    public void deactivate() {
-        switch (status) {
-            case ACTIVE -> this.setStatus(AccountStatus.INACTIVE);
-            case INACTIVE -> throw new UnableToChangeException("Cannot deactivate an already deactivated account.");
-            case null, default -> throw new RuntimeException("Should be unreachable ON Account.deactivate()");
-        }
-    }
-
-    public void reactivate() {
-        switch (status) {
-            case INACTIVE -> this.setStatus(AccountStatus.ACTIVE);
-            case ACTIVE -> throw new UnableToChangeException("Cannot activate an already active account.");
-            case null, default -> throw new RuntimeException("Should be unreachable ON Account.reactivate()");
-        }
-    }
-    //endregion
 }

@@ -4,5 +4,5 @@ public enum FieldType {
     EMAIL,
     PASSWORD,
     NAME,
-    BIO
+    BIO,
 }

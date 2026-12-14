@@ -12,10 +12,10 @@ import org.springframework.web.method.annotation.HandlerMethodValidationExceptio
 
 import java.util.Map;
 
-@RestControllerAdvice public class GlobalExceptionHandler {
+@RestControllerAdvice public final class GlobalExceptionHandler {
 
     @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<Map<String, String>> handleIllegalArgument(
+    public final ResponseEntity<Map<String, String>> handleIllegalArgument(
             IllegalArgumentException ex) {
 
         return ResponseEntity
@@ -27,7 +27,7 @@ import java.util.Map;
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
-    public ResponseEntity<Map<String, String>> handleDataIntegrityViolation(
+    public final ResponseEntity<Map<String, String>> handleDataIntegrityViolation(
             DataIntegrityViolationException ex) {
 
         return ResponseEntity
@@ -39,7 +39,7 @@ import java.util.Map;
     }
 
     @ExceptionHandler(InvalidCredentialsException.class)
-    public ResponseEntity<Map<String, String>> handleInvalidCredentials(
+    public final ResponseEntity<Map<String, String>> handleInvalidCredentials(
             InvalidCredentialsException ex) {
 
         return ResponseEntity
@@ -51,7 +51,7 @@ import java.util.Map;
     }
 
     @ExceptionHandler(UnableToChangeException.class)
-    public ResponseEntity<Map<String, String>> handleUnableToChange(
+    public final ResponseEntity<Map<String, String>> handleUnableToChange(
             InvalidCredentialsException ex) {
 
         return ResponseEntity
@@ -63,7 +63,7 @@ import java.util.Map;
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ResponseEntity<Map<String, String>> handleDeserialisation(
+    public final ResponseEntity<Map<String, String>> handleDeserialisation(
             HttpMessageNotReadableException ex) {
 
         return ResponseEntity
@@ -75,7 +75,7 @@ import java.util.Map;
     }
 
     @ExceptionHandler(NotLoggedInException.class)
-    public ResponseEntity<Map<String, String>> handleNotIdentity(
+    public final ResponseEntity<Map<String, String>> handleNotIdentity(
             NotLoggedInException ex) {
 
         return ResponseEntity
@@ -87,7 +87,7 @@ import java.util.Map;
     }
 
     @ExceptionHandler(HandlerMethodValidationException.class)
-    public ResponseEntity<Map<String, String>> handleInvalidFormat(
+    public final ResponseEntity<Map<String, String>> handleInvalidFormat(
             HandlerMethodValidationException ex) {
 
         return ResponseEntity

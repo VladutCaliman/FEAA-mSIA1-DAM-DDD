@@ -6,8 +6,8 @@ import com.adam.user.domain.Account;
 import com.adam.user.domain.enums.FieldType;
 import org.springframework.stereotype.Service;
 
-@Service public class ChangeFieldUseCase extends DefaultUseCase<Void, ChangeFieldCommand> {
-    @Override public Void execute(ChangeFieldCommand changeInformation) {
+@Service public final class ChangeFieldUseCase extends DefaultUseCase<Void, ChangeFieldCommand> {
+    @Override public final Void execute(ChangeFieldCommand changeInformation) {
         Account retrievedAccount =
                 repository.findByUsername(changeInformation.username());
 

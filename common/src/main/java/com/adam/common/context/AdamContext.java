@@ -8,22 +8,22 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-@Component public class AdamContext {
+@Component public final class AdamContext {
     @Autowired private CookieHandler cookieHandler;
     @Autowired private TokenProvider tokenProvider;
     @Autowired private CommonTokenMapper mapper;
 
-    public String compactToCookieString(TokenData compactable) {
+    public final String nullCookieString() {
+        return cookieHandler.nullCookieString();
+    }
+
+    public final String compactToCookieString(TokenData compactable) {
         return cookieHandler.createCookieString(
                 tokenProvider.generateTokenFrom(compactable)
         );
     }
 
-    public String nullCookieString() {
-        return cookieHandler.nullCookieString();
-    }
-
-    public TokenData expendToTokenData(HttpServletRequest request) {
+    public final TokenData expendToTokenData(HttpServletRequest request) {
         return mapper.toTokenData(
                 tokenProvider.extractDataFrom(
                     cookieHandler.extractCookieString(request)));
