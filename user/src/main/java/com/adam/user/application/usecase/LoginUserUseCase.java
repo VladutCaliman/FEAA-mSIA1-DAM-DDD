@@ -1,9 +1,9 @@
 package com.adam.user.application.usecase;
 
+import com.adam.common.cookie.exception.InvalidCredentialsException;
 import com.adam.user.application.command.LoginUserCommand;
 import com.adam.user.application.usecase.base.DefaultUseCase;
 import com.adam.user.domain.Account;
-import com.adam.common.cookie.exception.InvalidCredentialsException;
 import org.springframework.stereotype.Service;
 
 @Service public class LoginUserUseCase extends DefaultUseCase<Account, LoginUserCommand> {

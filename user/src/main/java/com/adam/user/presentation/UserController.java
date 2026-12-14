@@ -1,6 +1,7 @@
 package com.adam.user.presentation;
 
 import com.adam.common.context.AdamContext;
+import com.adam.common.cookie.exception.InvalidCredentialsException;
 import com.adam.common.token.TokenData;
 import com.adam.user.application.usecase.*;
 import com.adam.user.domain.Account;
@@ -12,7 +13,6 @@ import com.adam.user.presentation.dto.request.update.ChangeEmailDTO;
 import com.adam.user.presentation.dto.request.update.ChangeNameDTO;
 import com.adam.user.presentation.dto.request.update.ChangePasswordDTO;
 import com.adam.user.presentation.mapper.CommandMapper;
-import com.adam.common.cookie.exception.InvalidCredentialsException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -27,8 +27,8 @@ import java.util.function.Consumer;
 
 @RestController @RequestMapping("/user")
 public class UserController {
-    @Autowired private CommandMapper mapper;
     @Autowired private AdamContext context;
+    @Autowired private CommandMapper mapper;
 
     //region AUTH Endpoints
     @Autowired private RegisterUserUseCase registerUser;

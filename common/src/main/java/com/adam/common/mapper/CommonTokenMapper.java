@@ -8,7 +8,7 @@ import java.util.Map;
 
 @Mapper(componentModel = "spring")
 public interface CommonTokenMapper {
-    @Mapping(target = "id", expression = "java(map(claims.get(\"sub\")))")
+    @Mapping(target = "id", source = "sub")
     public TokenData toTokenData(Map<String, Object> claims);
 
     default String map(Object value) {

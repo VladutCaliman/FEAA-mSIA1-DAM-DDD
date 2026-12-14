@@ -1,12 +1,12 @@
 package com.adam.user.infrastructure.persistence.adapter;
 
+import com.adam.common.cookie.exception.InvalidCredentialsException;
 import com.adam.user.domain.Account;
 import com.adam.user.domain.enums.AccountStatus;
 import com.adam.user.domain.repository.UserRepository;
 import com.adam.user.infrastructure.persistence.entity.AccountEntity;
 import com.adam.user.infrastructure.persistence.mapper.EntityMapper;
 import com.adam.user.infrastructure.persistence.repository.JpaUserRepository;
-import com.adam.common.cookie.exception.InvalidCredentialsException;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
