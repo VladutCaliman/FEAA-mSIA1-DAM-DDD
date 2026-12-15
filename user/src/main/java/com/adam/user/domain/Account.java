@@ -3,7 +3,6 @@ package com.adam.user.domain;
 import com.adam.user.domain.enums.AccountRole;
 import com.adam.user.domain.enums.AccountStatus;
 import com.adam.user.domain.valueobject.Email;
-import com.adam.user.shared.exception.UnableToChangeException;
 import lombok.Getter;
 import lombok.Setter;
 

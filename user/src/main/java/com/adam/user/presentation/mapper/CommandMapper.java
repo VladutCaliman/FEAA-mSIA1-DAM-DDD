@@ -1,9 +1,6 @@
 package com.adam.user.presentation.mapper;
 
-import com.adam.user.application.command.ChangeFieldCommand;
-import com.adam.user.application.command.ChangeFollowCommand;
-import com.adam.user.application.command.LoginUserCommand;
-import com.adam.user.application.command.RegisterUserCommand;
+import com.adam.user.application.command.*;
 import com.adam.user.domain.enums.FieldType;
 import com.adam.user.presentation.dto.request.auth.LoginInfoDTO;
 import com.adam.user.presentation.dto.request.auth.RegisterInfoDTO;

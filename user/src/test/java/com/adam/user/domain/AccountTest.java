@@ -2,7 +2,6 @@ package com.adam.user.domain;
 
 import com.adam.user.domain.enums.AccountRole;
 import com.adam.user.domain.enums.AccountStatus;
-import com.adam.user.shared.exception.UnableToChangeException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -163,65 +162,6 @@ public class AccountTest {
                 () -> account.changeEmail("invalid-email"));
 
         assertEquals("test@email.com", account.getEmail().toString());
-    }
-
-    @Test public void shouldPromoteStandardToModerator() {
-        account.promote();
-
-        assertEquals(AccountRole.MODERATOR, account.getRole());
-    }
-
-    @Test public void shouldNotPromoteModerator() {
-        account.promote();
-
-        assertThrows(UnableToChangeException.class,
-                () -> account.promote());
-
-        assertEquals(AccountRole.MODERATOR, account.getRole());
-    }
-
-    @Test public void shouldDemoteModeratorToStandard() {
-        account.promote();
-        account.demote();
-
-        assertEquals(AccountRole.STANDARD, account.getRole());
-    }
-
-    @Test public void shouldNotDemoteStandardUser() {
-        assertThrows(UnableToChangeException.class,
-                () -> account.demote());
-
-        assertEquals(AccountRole.STANDARD, account.getRole());
-    }
-
-
-    @Test public void shouldDeactivateActiveAccount() {
-        account.deactivate();
-
-        assertEquals(AccountStatus.INACTIVE, account.getStatus());
-    }
-
-    @Test public void shouldNotDeactivateInactiveAccount() {
-        account.deactivate();
-
-        assertThrows(UnableToChangeException.class,
-                () -> account.deactivate());
-
-        assertEquals(AccountStatus.INACTIVE, account.getStatus());
-    }
-
-    @Test public void shouldReactivateInactiveAccount() {
-        account.deactivate();
-        account.reactivate();
-
-        assertEquals(AccountStatus.ACTIVE, account.getStatus());
-    }
-
-    @Test public void shouldNotReactivateActiveAccount() {
-        assertThrows(UnableToChangeException.class,
-                () -> account.reactivate());
-
-        assertEquals(AccountStatus.ACTIVE, account.getStatus());
     }
 }
 
