@@ -6,6 +6,7 @@ import com.adam.common.token.TokenData;
 import com.adam.user.application.usecase.*;
 import com.adam.user.domain.Account;
 import com.adam.user.domain.enums.FieldType;
+import com.adam.user.domain.view.FollowingView;
 import com.adam.user.presentation.dto.request.auth.LoginInfoDTO;
 import com.adam.user.presentation.dto.request.auth.RegisterInfoDTO;
 import com.adam.user.presentation.dto.request.update.ChangeBioDTO;
@@ -22,6 +23,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 
@@ -177,6 +179,20 @@ public final class UserController {
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(null);
+    }
+
+    @Autowired private FollowingUseCase following;
+    @GetMapping("following") public final ResponseEntity<List<FollowingView>> following(HttpServletRequest request) {
+
+        TokenData authData = context.expendToTokenData(request);
+
+        var x = following.execute(
+            mapper.toCommand(authData.username())
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(x);
     }
     //endregion
 
