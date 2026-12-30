@@ -1,2 +1,0 @@
-CREATE TABLE dbo.follows AS EDGE;
-GO
