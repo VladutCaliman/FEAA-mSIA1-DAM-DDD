@@ -1,0 +1,16 @@
+FROM maven:3.9-eclipse-temurin-25 AS build
+WORKDIR /build
+
+COPY common/pom.xml ./common/pom.xml
+COPY common/src ./common/src
+RUN mvn -f ./common/pom.xml clean install -DskipTests -B
+
+COPY post/pom.xml ./post/pom.xml
+RUN mvn -f ./post/pom.xml dependency:go-offline -B
+COPY post/src ./post/src
+RUN mvn -f ./post/pom.xml clean package -DskipTests -B
+
+FROM eclipse-temurin:25-jre-alpine
+WORKDIR /app
+COPY --from=build /build/post/target/*.jar app.jar
+ENTRYPOINT ["java", "-jar", "app.jar"]

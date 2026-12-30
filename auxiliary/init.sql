@@ -1,0 +1,45 @@
+USE master;
+GO
+
+IF NOT EXISTS (SELECT name FROM sys.server_principals WHERE name = N'ADAM_DOKR')
+BEGIN
+    CREATE LOGIN [ADAM_DOKR] WITH
+        PASSWORD = N'ADAM_PASS',
+        CHECK_POLICY = OFF,
+        CHECK_EXPIRATION = OFF;
+END;
+GO
+
+IF NOT EXISTS (SELECT name FROM sys.databases WHERE name = N'ADAM_DB-post')
+BEGIN
+    CREATE DATABASE [ADAM_DB-post];
+END;
+GO
+
+IF NOT EXISTS (SELECT name FROM sys.databases WHERE name = N'ADAM_DB-user')
+BEGIN
+    CREATE DATABASE [ADAM_DB-user];
+END;
+GO
+
+USE [ADAM_DB-user];
+GO
+
+IF NOT EXISTS (SELECT name FROM sys.database_principals WHERE name = N'ADAM_DOKR')
+BEGIN
+    CREATE USER [ADAM_DOKR] FOR LOGIN [ADAM_DOKR];
+    ALTER ROLE db_owner ADD MEMBER [ADAM_DOKR];
+END;
+GO
+
+USE [ADAM_DB-post];
+GO
+
+IF NOT EXISTS (SELECT name FROM sys.database_principals WHERE name = N'ADAM_DOKR')
+BEGIN
+    CREATE USER [ADAM_DOKR] FOR LOGIN [ADAM_DOKR];
+    ALTER ROLE db_owner ADD MEMBER [ADAM_DOKR];
+END;
+GO
+
+

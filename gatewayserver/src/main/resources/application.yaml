@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: gatewayserver
+server:
+  port: 14331
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:14332/eureka/

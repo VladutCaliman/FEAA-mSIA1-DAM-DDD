@@ -1,0 +1,105 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver
+    restart: unless-stopped
+    env_file:
+      - ./auxiliary/.env
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Express"
+    ports:
+      - "15330:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$${MSSQL_SA_PASSWORD}" -C -Q "SELECT 1" || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  sqlserver-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver-init
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    env_file:
+      - ./auxiliary/.env
+    volumes:
+      - ./auxiliary/init.sql:/init.sql:ro
+    entrypoint: /bin/bash
+    command: >
+      -c "/opt/mssql-tools18/bin/sqlcmd -S sqlserver -U sa -P \"$${MSSQL_SA_PASSWORD}\" -C -i /init.sql"
+    restart: "no"
+
+  eurekaserver:
+    build:
+      context: ./eurekaserver
+      dockerfile: src/main/resources/docker/DockerFile
+    container_name: eurekaserver
+    restart: unless-stopped
+    ports:
+      - "14332:14332"
+    healthcheck:
+      test: [ "CMD-SHELL", "wget -qO- http://localhost:14332/actuator/health || exit 1" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  gatewayserver:
+    build:
+      context: ./gatewayserver
+      dockerfile: src/main/resources/docker/DockerFile
+    container_name: gatewayserver
+    restart: unless-stopped
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:14332/eureka/
+    depends_on:
+      eurekaserver:
+        condition: service_healthy
+    ports:
+      - "14331:14331"
+
+  user:
+    build:
+      context: .
+      dockerfile: ./user/src/main/resources/docker/DockerFile
+    container_name: user-service
+    restart: unless-stopped
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:14332/eureka/
+    env_file:
+      - user/src/main/resources/environment/.env
+      - auxiliary/.env
+    depends_on:
+      eurekaserver:
+        condition: service_healthy
+      sqlserver-init:
+        condition: service_completed_successfully
+    ports:
+      - "14333:14333"
+
+  post:
+    build:
+      context: .
+      dockerfile: ./post/src/main/resources/docker/DockerFile
+    container_name: post-service
+    restart: unless-stopped
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:14332/eureka/
+    env_file:
+      - post/src/main/resources/environment/.env
+      - auxiliary/.env
+    depends_on:
+      eurekaserver:
+        condition: service_healthy
+      sqlserver-init:
+        condition: service_completed_successfully
+    ports:
+      - "14334:14334"
+
+volumes:
+  sqlserver_data:
