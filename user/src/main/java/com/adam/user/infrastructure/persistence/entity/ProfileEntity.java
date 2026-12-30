@@ -8,10 +8,10 @@ import lombok.*;
 
 import java.util.UUID;
 
-@NoArgsConstructor(access = AccessLevel.PROTECTED) @AllArgsConstructor @Getter @Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor @Getter @Setter
 @Table(name = "profile")
 @Entity public class ProfileEntity {
-
     @Column(name = "account_id", nullable = false, unique = true)
     @Id private UUID accountId;
 

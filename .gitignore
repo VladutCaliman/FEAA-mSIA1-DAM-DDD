@@ -34,4 +34,7 @@ build/
 
 .env
 *.env
-/user/.env
+
+/auxiliary/.env
+/post/src/main/resources/environment/.env
+/user/src/main/resources/environment/.env

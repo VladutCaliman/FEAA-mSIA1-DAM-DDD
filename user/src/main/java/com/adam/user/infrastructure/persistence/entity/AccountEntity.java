@@ -10,10 +10,10 @@ import lombok.NoArgsConstructor;
 
 import java.util.UUID;
 
-@NoArgsConstructor(access = AccessLevel.PROTECTED) @AllArgsConstructor @Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor @Getter
 @Table(name = "account")
 @Entity public class AccountEntity {
-
     @Column(name = "id", nullable = false, unique = true)
     @Id private UUID id;
 

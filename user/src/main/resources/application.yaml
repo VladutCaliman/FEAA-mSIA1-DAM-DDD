@@ -9,22 +9,22 @@ spring:
     deserialization:
       fail-on-unknown-properties: true
   datasource:
-    url:  jdbc:sqlserver://${DB_HOST}:${DB_PORT};
-          databaseName=${DB_NAME};
-          encrypt=${DB_ENCRYPT};
-          trustServerCertificate=${DB_TRUST_SERVER_CERTIFICATE}
+    url: jdbc:sqlserver://${DB_HOST}:${DB_PORT};
+      databaseName=${DB_NAME};
+      encrypt=${DB_ENCRYPT};
+      trustServerCertificate=${DB_TRUST_SERVER_CERTIFICATE}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
-  jpa:
-    hibernate:
-      ddl-auto: validate
-    show-sql: true
   flyway:
     enabled: true
     locations: classpath:database/migration
     placeholders:
       DB_USERNAME: ${DB_USERNAME}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
 server:
   port: 14333
 jwt:

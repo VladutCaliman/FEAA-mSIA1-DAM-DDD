@@ -5,5 +5,5 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public record ChangePasswordDTO(
-        @NotNull @NotBlank @Size(min = 8, max = 48) String field
+        @NotNull @NotBlank @Size(min = 8, max = 50) String field
 ) { }

@@ -10,15 +10,15 @@ CREATE TABLE dbo.account (
         PRIMARY KEY CLUSTERED (id),
 
      CONSTRAINT UQ_account_username
-         UNIQUE (username),
+        UNIQUE (username),
 
      CONSTRAINT UQ_account_email
-         UNIQUE (email),
+        UNIQUE (email),
 
      CONSTRAINT CK_account_role
-         CHECK (role IN ('MODERATOR', 'STANDARD')),
+        CHECK (role IN ('MODERATOR', 'STANDARD')),
 
      CONSTRAINT CK_account_status
-         CHECK (status IN ('INACTIVE', 'ACTIVE'))
+        CHECK (status IN ('INACTIVE', 'ACTIVE'))
 ) AS NODE;
 GO

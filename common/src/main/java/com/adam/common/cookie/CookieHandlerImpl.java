@@ -1,5 +1,6 @@
 package com.adam.common.cookie;
 
+import com.adam.common.cookie.exception.NotLoggedInException;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseCookie;
@@ -19,7 +20,7 @@ public final class CookieHandlerImpl implements CookieHandler {
         return ResponseCookie.
                 from(cookieName, "")
                 .httpOnly(true)
-                .secure(true)
+                .secure(false)
                 .path("/")
                 .maxAge(0)
                 .sameSite("Lax")
@@ -31,7 +32,7 @@ public final class CookieHandlerImpl implements CookieHandler {
         return ResponseCookie
                 .from(cookieName, token)
                 .httpOnly(true)
-                .secure(true)
+                .secure(false)
                 .sameSite("Lax")
                 .path("/")
                 .maxAge(Duration.ofMillis(tokenExpirationMs))
@@ -47,6 +48,6 @@ public final class CookieHandlerImpl implements CookieHandler {
                 if (cookieName.equals(cookie.getName())) return cookie.getValue();
             }
         }
-        throw new RuntimeException("Please log in to use this endpoint.");
+        throw new NotLoggedInException("Please log in to use this endpoint.");
     }
 }

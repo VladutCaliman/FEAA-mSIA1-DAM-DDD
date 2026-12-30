@@ -7,14 +7,14 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration public class UserRerouteController {
-    @Bean public RouteLocator userRoutes(RouteLocatorBuilder builder) {
+    @Bean public RouteLocator rerouteUsers(RouteLocatorBuilder builder) {
         return builder.routes()
                 .route(p -> p
-                        .path("/api/v1/user/**")
+                        .path("/api/v1/users", "/api/v1/users/**")
                         .filters(f -> f
                                 .rewritePath(
-                                        "/api/v1/user/(?<segment>.*)",
-                                        "/user/${segment}"
+                                        "/api/v1/users/?(?<segment>.*)",
+                                        "/users/${segment}"
                                 )
                         )
                         .uri("lb://user")

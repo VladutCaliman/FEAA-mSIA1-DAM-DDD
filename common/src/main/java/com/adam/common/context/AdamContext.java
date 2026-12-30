@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+//component is also singleton
 @Component public final class AdamContext {
     @Autowired private CookieHandler cookieHandler;
     @Autowired private TokenProvider tokenProvider;

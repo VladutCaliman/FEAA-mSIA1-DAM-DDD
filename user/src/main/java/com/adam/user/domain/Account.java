@@ -48,6 +48,7 @@ public class Account {
         this.profile = profileInfo;
     }
 
+
     public void changeEmail(String newEmailContender) {
         this.setEmail(new Email(newEmailContender));
     }

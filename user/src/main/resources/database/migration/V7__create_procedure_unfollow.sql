@@ -1,23 +1,20 @@
 CREATE PROCEDURE sp_unfollow
 (
-    @a_username VARCHAR(25),
-    @a_toUnfollow VARCHAR(25)
+    @a_username VARCHAR(255),
+    @a_toUnfollow VARCHAR(255)
 )
-    AS
+AS
 BEGIN
     DELETE FROM follows
-        WHERE $from_id = (
-            SELECT $node_id
-            FROM account
-            WHERE username = @a_username AND status = 'ACTIVE'
-        )
-          AND $to_id = (
-            SELECT $node_id
-            FROM account
-            WHERE username = @a_toUnfollow AND status = 'ACTIVE'
-        );
+    WHERE $from_id = (
+        SELECT $node_id
+        FROM account
+        WHERE username = @a_username AND status = 'ACTIVE'
+    )
+    AND $to_id = (
+        SELECT $node_id
+        FROM account
+        WHERE username = @a_toUnfollow AND status = 'ACTIVE'
+    );
 END
-GO
-
-GRANT EXECUTE ON OBJECT::dbo.sp_unfollow TO ${DB_USERNAME};
 GO
